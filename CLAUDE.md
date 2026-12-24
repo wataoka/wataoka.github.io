@@ -44,8 +44,11 @@
 
 - 単一ファイルに HTML / CSS / JS が同居。`index.html` 自体はこの方針を維持し、front matter や Jekyll のレイアウトは使わない。
 - カラーは `:root` の CSS 変数で定義され、`@media (prefers-color-scheme: light)` でライトテーマに切り替わる。新しい色は変数を経由する。
-- セクション構成: `#about` → `#career` → `#books` → `#appointments` → `#publications`（国際）→ `#publications-domestic`（国内）→ `#lectures` → `#patents` → `#contact` → `<footer>`。
+- セクション構成: `#about` → `#career` → `#books` → `#appointments` → `#publications`（国際）→ `#publications-domestic`（国内）→ `#lectures`（講演）→ `#media`（メディア出演: YouTube・テレビ）→ `#patents` → `#contact` → `<footer>`。
 - フォントは Google Fonts の Inter。
+- 研究業績（国際）は「主要＋全件」表示。主要でない項目（プレプリント、ワークショップ等）には `class="pub extra"` を付ける。JS が `.extra` を畳み、「すべて表示」ボタンで開く（JS 無しなら全件が見える）。新しい論文を足すときは、主要な会議なら普通の `class="pub"`、それ以外は `pub extra`。
+- 検索・SNS 向けの情報は `index.html` の `<head>`（OGP、`ld+json` の Person）と `docs/og-image.png`（1200×630）にある。肩書きや所属が変わったら、タイトル・description・`ld+json` の `jobTitle` / `worksFor` も合わせて直す。ブログ記事側の OGP は `_layouts/post.html`。
+- `docs/sitemap.xml` と `docs/robots.txt` は手書き。**ブログ記事を追加したら `sitemap.xml` に URL を1行足す**。
 
 ### 多言語対応（EN / JA）
 

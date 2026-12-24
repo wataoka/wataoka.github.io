@@ -3,8 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wataoka</title>
-  <meta name="description" content="Koki Wataoka — AI Safety / LLM evaluation. Publications, talks, and contact." />
+  <title>Koki Wataoka (綿岡晃輝) — AI Safety Researcher</title>
+  <meta name="description" content="Koki Wataoka — Chief Research Scientist at SB Intuitions. AI safety, LLM evaluation and guardrails. Publications, talks, and contact." />
+  <link rel="canonical" href="https://wataoka.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Koki Wataoka" />
+  <meta property="og:title" content="Koki Wataoka (綿岡晃輝) — AI Safety Researcher" />
+  <meta property="og:description" content="Chief Research Scientist at SB Intuitions. AI safety, LLM evaluation and guardrails." />
+  <meta property="og:url" content="https://wataoka.github.io/" />
+  <meta property="og:image" content="https://wataoka.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Koki Wataoka",
+    "alternateName": "綿岡晃輝",
+    "jobTitle": "Chief Research Scientist",
+    "worksFor": { "@type": "Organization", "name": "SB Intuitions" },
+    "url": "https://wataoka.github.io/",
+    "image": "https://wataoka.github.io/wataoka2025.jpg",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=J8FuRZgAAAAJ",
+      "https://github.com/wataoka",
+      "https://x.com/wataoka_koki",
+      "https://www.instagram.com/wataoka.koki"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   
@@ -142,6 +170,27 @@
       font-size: 0.92rem;
     }
     
+    /* Publications: show the main ones first, the rest on demand (JS adds .collapsed) */
+    .pubs.collapsed .pub.extra {
+      display: none;
+    }
+
+    .more-row {
+      margin-top: 20px;
+    }
+
+    button.chip {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    button.chip[hidden] {
+      display: none;
+    }
+
     footer {
       padding: calc(var(--pad) * 0.6) 0;
       color: var(--muted);
@@ -779,7 +828,7 @@
     
     <section id="publications">
       <h2 data-en="Publications (International)" data-ja="研究業績（国際）">Publications (International)</h2>
-      <div class="pubs">
+      <div class="pubs" id="pubs-intl">
         <div class="pub">
           <div class="title"><a href="https://openreview.net/forum?id=srB3lzJVqR" target="_blank" rel="noopener">Capability Changes Under Safety-Alignment Removal: A Stage-Resolved Study of LLMs</a></div>
           <div class="meta">Huy H. Nguyen, Yusuke Yamauchi, <b>Koki Wataoka</b> — <span class="hl-red">ICLR 2027</span></div>
@@ -796,7 +845,7 @@
           <div class="title"><a href="https://arxiv.org/abs/2608.30750" target="_blank" rel="noopener">Do VLMs Share Safety Neurons Across Modalities?</a></div>
           <div class="meta">Jiaxuan Li, Jiahao Zhang, Huy H. Nguyen, Pride Kavumba, <b>Koki Wataoka</b> — <span class="hl-red">EMNLP 2026 Main</span></div>
         </div>
-        <div class="pub">
+        <div class="pub extra">
           <div class="title"><a href="https://arxiv.org/abs/2604.03962" target="_blank" rel="noopener">Predict, Don't React: Value-Based Safety Forecasting for LLM Streaming</a></div>
           <div class="meta">Pride Kavumba, <b>Koki Wataoka</b>, Huy H. Nguyen, Jiaxuan Li, Masaya Ohagi — arXiv preprint</div>
         </div>
@@ -808,18 +857,22 @@
           <div class="title"><a href="https://aclanthology.org/2025.acl-long.342/" target="_blank" rel="noopener">MergePrint: Merge‑Resistant Fingerprints for Robust Black‑box Ownership Verification of LLMs</a></div>
           <div class="meta">Shojiro Yamabe, Futa Kai Waseda, Tsubasa Takahashi, <b>Koki Wataoka</b> — <span class="hl-red">ACL 2025 Main</span></div>
         </div>
-        <div class="pub">
+        <div class="pub extra">
           <div class="title"><a href="https://arxiv.org/abs/2410.21819" target="_blank" rel="noopener">Self‑Preference Bias in LLM‑as‑a‑Judge</a></div>
           <div class="meta"><b>Koki Wataoka</b>, Tsubasa Takahashi, Ryokan Ri — <span class="nowrap">NeurIPS 2024 Safe Generative AI Workshop</span></div>
         </div>
-        <div class="pub">
+        <div class="pub extra">
           <div class="title"><a href="https://iclr.cc/virtual/2024/23742" target="_blank" rel="noopener">Initial Response Selection for Prompt Jailbreaking using Model Steering</a></div>
           <div class="meta">Thien Q Tran, <b>Koki Wataoka</b>, Tsubasa Takahashi — ICLR 2024 Workshop on Secure & Trustworthy LLMs</div>
         </div>
-        <div class="pub">
+        <div class="pub extra">
           <div class="title"><a href="https://neurips.cc/virtual/2023/79622" target="_blank" rel="noopener">Verbosity Bias in Preference Labeling by Large Language Models</a></div>
           <div class="meta">Keita Saito, Akifumi Wachi, <b>Koki Wataoka</b>, Youhei Akimoto — NeurIPS 2023 Workshop</div>
         </div>
+      </div>
+      <div class="chips more-row">
+        <button type="button" class="chip" id="pubs-toggle" aria-expanded="false" aria-controls="pubs-intl" hidden><span data-lang-content="en"></span><span data-lang-content="ja" style="display:none;"></span></button>
+        <a class="chip" href="https://scholar.google.com/citations?user=J8FuRZgAAAAJ" target="_blank" rel="noopener" data-en="Google Scholar" data-ja="Google Scholar">Google Scholar</a>
       </div>
     </section>
 
@@ -893,18 +946,6 @@
         </div>
         <div class="pub">
           <div class="title">
-            <span data-en="November 2026 — YouTube &quot;Takahiro Anno&#39;s Jiyu Kenkyu&quot; — Guest Appearance: &quot;AI Safety Frontline: Interviewing an Expert Responsible for the Safety of Japanese AI&quot;" data-ja="2026年11月 YouTube「安野貴博の自由研究」ゲスト出演「【AIセーフティ最前線】国産AIの安全性を担う専門家に聞く」">November 2026 — YouTube &quot;Takahiro Anno&#39;s Jiyu Kenkyu&quot; — Guest Appearance: &quot;AI Safety Frontline: Interviewing an Expert Responsible for the Safety of Japanese AI&quot;</span>
-            <a href="https://www.youtube.com/watch?v=Lc0nFgSGlmY" target="_blank" rel="noopener" class="icon-link youtube"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M 44.898438 14.5 C 44.5 12.300781 42.601563 10.699219 40.398438 10.199219 C 37.101563 9.5 31 9 24.398438 9 C 17.800781 9 11.601563 9.5 8.300781 10.199219 C 6.101563 10.699219 4.199219 12.199219 3.800781 14.5 C 3.398438 17 3 20.5 3 25 C 3 29.5 3.398438 33 3.898438 35.5 C 4.300781 37.699219 6.199219 39.300781 8.398438 39.800781 C 11.898438 40.5 17.898438 41 24.5 41 C 31.101563 41 37.101563 40.5 40.601563 39.800781 C 42.800781 39.300781 44.699219 37.800781 45.101563 35.5 C 45.5 33 46 29.398438 46.101563 25 C 45.898438 20.5 45.398438 17 44.898438 14.5 Z M 19 32 L 19 18 L 31.199219 25 Z"/></svg>YouTube</a>
-          </div>
-        </div>
-        <div class="pub">
-          <div class="title">
-            <span data-en="November 2026 — YouTube &quot;IPA Channel&quot; — Appearance: &quot;AISI #7: Introducing Use-Case Scenarios for the AI Safety Evaluation Tool&quot;" data-ja="2026年11月 YouTube「IPA Channel」出演「AISI #7『AIセーフティ評価ツール』活用シナリオ紹介動画」">November 2026 — YouTube &quot;IPA Channel&quot; — Appearance: &quot;AISI #7: Introducing Use-Case Scenarios for the AI Safety Evaluation Tool&quot;</span>
-            <a href="https://www.youtube.com/watch?v=RH2O3aKsuZE" target="_blank" rel="noopener" class="icon-link youtube"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M 44.898438 14.5 C 44.5 12.300781 42.601563 10.699219 40.398438 10.199219 C 37.101563 9.5 31 9 24.398438 9 C 17.800781 9 11.601563 9.5 8.300781 10.199219 C 6.101563 10.699219 4.199219 12.199219 3.800781 14.5 C 3.398438 17 3 20.5 3 25 C 3 29.5 3.398438 33 3.898438 35.5 C 4.300781 37.699219 6.199219 39.300781 8.398438 39.800781 C 11.898438 40.5 17.898438 41 24.5 41 C 31.101563 41 37.101563 40.5 40.601563 39.800781 C 42.800781 39.300781 44.699219 37.800781 45.101563 35.5 C 45.5 33 46 29.398438 46.101563 25 C 45.898438 20.5 45.398438 17 44.898438 14.5 Z M 19 32 L 19 18 L 31.199219 25 Z"/></svg>YouTube</a>
-          </div>
-        </div>
-        <div class="pub">
-          <div class="title">
             <a href="https://apsipa2026.org/school.html" target="_blank" rel="noopener" data-en="November 2026 — APSIPA ASC 2026 Winter School &quot;Foundation Models and Agentic AI&quot; (Bangkok, Thailand) — Lecture: &quot;Japanese Foundation Models and Responsible Deployment at SB Intuitions&quot;" data-ja="2026年11月 APSIPA ASC 2026 Winter School「Foundation Models and Agentic AI」（タイ・バンコク）講演「Japanese Foundation Models and Responsible Deployment at SB Intuitions」">November 2026 — APSIPA ASC 2026 Winter School "Foundation Models and Agentic AI" (Bangkok, Thailand) — Lecture: "Japanese Foundation Models and Responsible Deployment at SB Intuitions"</a>
           </div>
         </div>
@@ -962,6 +1003,30 @@
       </div>
     </section>
 
+    <section id="media">
+      <h2 data-en="Media" data-ja="メディア出演">Media</h2>
+      <div class="pubs">
+        <div class="pub">
+          <div class="title">
+            <span data-en="November 2026 — YouTube &quot;Takahiro Anno&#39;s Jiyu Kenkyu&quot; — Guest Appearance: &quot;AI Safety Frontline: Interviewing an Expert Responsible for the Safety of Japanese AI&quot;" data-ja="2026年11月 YouTube「安野貴博の自由研究」ゲスト出演「【AIセーフティ最前線】国産AIの安全性を担う専門家に聞く」">November 2026 — YouTube &quot;Takahiro Anno&#39;s Jiyu Kenkyu&quot; — Guest Appearance: &quot;AI Safety Frontline: Interviewing an Expert Responsible for the Safety of Japanese AI&quot;</span>
+            <a href="https://www.youtube.com/watch?v=Lc0nFgSGlmY" target="_blank" rel="noopener" class="icon-link youtube"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M 44.898438 14.5 C 44.5 12.300781 42.601563 10.699219 40.398438 10.199219 C 37.101563 9.5 31 9 24.398438 9 C 17.800781 9 11.601563 9.5 8.300781 10.199219 C 6.101563 10.699219 4.199219 12.199219 3.800781 14.5 C 3.398438 17 3 20.5 3 25 C 3 29.5 3.398438 33 3.898438 35.5 C 4.300781 37.699219 6.199219 39.300781 8.398438 39.800781 C 11.898438 40.5 17.898438 41 24.5 41 C 31.101563 41 37.101563 40.5 40.601563 39.800781 C 42.800781 39.300781 44.699219 37.800781 45.101563 35.5 C 45.5 33 46 29.398438 46.101563 25 C 45.898438 20.5 45.398438 17 44.898438 14.5 Z M 19 32 L 19 18 L 31.199219 25 Z"/></svg>YouTube</a>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="title">
+            <span data-en="November 2026 — YouTube &quot;IPA Channel&quot; — Appearance: &quot;AISI #7: Introducing Use-Case Scenarios for the AI Safety Evaluation Tool&quot;" data-ja="2026年11月 YouTube「IPA Channel」出演「AISI #7『AIセーフティ評価ツール』活用シナリオ紹介動画」">November 2026 — YouTube &quot;IPA Channel&quot; — Appearance: &quot;AISI #7: Introducing Use-Case Scenarios for the AI Safety Evaluation Tool&quot;</span>
+            <a href="https://www.youtube.com/watch?v=RH2O3aKsuZE" target="_blank" rel="noopener" class="icon-link youtube"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M 44.898438 14.5 C 44.5 12.300781 42.601563 10.699219 40.398438 10.199219 C 37.101563 9.5 31 9 24.398438 9 C 17.800781 9 11.601563 9.5 8.300781 10.199219 C 6.101563 10.699219 4.199219 12.199219 3.800781 14.5 C 3.398438 17 3 20.5 3 25 C 3 29.5 3.398438 33 3.898438 35.5 C 4.300781 37.699219 6.199219 39.300781 8.398438 39.800781 C 11.898438 40.5 17.898438 41 24.5 41 C 31.101563 41 37.101563 40.5 40.601563 39.800781 C 42.800781 39.300781 44.699219 37.800781 45.101563 35.5 C 45.5 33 46 29.398438 46.101563 25 C 45.898438 20.5 45.398438 17 44.898438 14.5 Z M 19 32 L 19 18 L 31.199219 25 Z"/></svg>YouTube</a>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="title">
+            <span data-en="TV Tokyo News — Segment on the MIC AI Security Subcommittee" data-ja="テレビ東京のニュースで「総務省AIセキュリティ分科会」について放映">TV Tokyo News — Segment on the MIC AI Security Subcommittee</span>
+            <a href="https://youtu.be/fGUIXqoChqE" target="_blank" rel="noopener" class="icon-link youtube"><svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M 44.898438 14.5 C 44.5 12.300781 42.601563 10.699219 40.398438 10.199219 C 37.101563 9.5 31 9 24.398438 9 C 17.800781 9 11.601563 9.5 8.300781 10.199219 C 6.101563 10.699219 4.199219 12.199219 3.800781 14.5 C 3.398438 17 3 20.5 3 25 C 3 29.5 3.398438 33 3.898438 35.5 C 4.300781 37.699219 6.199219 39.300781 8.398438 39.800781 C 11.898438 40.5 17.898438 41 24.5 41 C 31.101563 41 37.101563 40.5 40.601563 39.800781 C 42.800781 39.300781 44.699219 37.800781 45.101563 35.5 C 45.5 33 46 29.398438 46.101563 25 C 45.898438 20.5 45.398438 17 44.898438 14.5 Z M 19 32 L 19 18 L 31.199219 25 Z"/></svg>YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="patents">
       <h2 data-en="Patents" data-ja="特許">Patents</h2>
       <div class="pubs">
@@ -1014,6 +1079,37 @@
 
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+  <script>
+    // Publications: collapse the secondary papers by default, with a toggle button
+    (function(){
+      document.addEventListener('DOMContentLoaded', () => {
+        const list = document.getElementById('pubs-intl');
+        const btn = document.getElementById('pubs-toggle');
+        if (!list || !btn) return;
+        const n = list.querySelectorAll('.pub.extra').length;
+        if (!n) return;
+        const labels = {
+          closed: { en: 'Show all (' + n + ' more)', ja: 'すべて表示（あと' + n + '件）' },
+          open:   { en: 'Show fewer', ja: '主要のみ表示' }
+        };
+        const spans = btn.querySelectorAll('span');
+        function render() {
+          const open = !list.classList.contains('collapsed');
+          const l = open ? labels.open : labels.closed;
+          spans[0].textContent = l.en;
+          spans[1].textContent = l.ja;
+          btn.setAttribute('aria-expanded', String(open));
+        }
+        list.classList.add('collapsed');
+        btn.hidden = false;
+        render();
+        btn.addEventListener('click', () => {
+          list.classList.toggle('collapsed');
+          render();
+        });
+      });
+    })();
   </script>
   <script>
     // Much simpler internationalization using inline data attributes
@@ -1111,6 +1207,7 @@
         });
         bg.style.backgroundImage = `url("${s.img}")`;
         caption.textContent = t.caption;
+        img.alt = t.caption;
         link.textContent = t.link;
         link.href = s.url;
         link.hidden = !s.url;
@@ -1143,6 +1240,20 @@
         opener.focus();
       }
 
+      // Screen reader labels follow the selected language
+      const LABELS = {
+        ja: { highlights: 'ハイライトを見る', close: '閉じる' },
+        en: { highlights: 'View highlights', close: 'Close' }
+      };
+      function setLabels() {
+        const l = LABELS[document.documentElement.lang === 'ja' ? 'ja' : 'en'];
+        opener.setAttribute('aria-label', l.highlights);
+        viewer.setAttribute('aria-label', l.highlights);
+        $('story-close').setAttribute('aria-label', l.close);
+      }
+      setLabels();
+      new MutationObserver(setLabels).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
       bars.addEventListener('animationend', next);
       opener.addEventListener('click', open);
       $('story-close').addEventListener('click', close);
@@ -1172,6 +1283,14 @@
         if (e.key === 'Escape') close();
         else if (e.key === 'ArrowRight') next();
         else if (e.key === 'ArrowLeft') prev();
+        else if (e.key === 'Tab') {
+          // Keep keyboard focus inside the viewer while it is open
+          const items = [...viewer.querySelectorAll('a[href], button')].filter(el => !el.hidden);
+          if (!items.length) return;
+          const first = items[0], last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
       });
       document.addEventListener('visibilitychange', () => {
         if (!viewer.hidden) viewer.classList.toggle('paused', document.hidden);
